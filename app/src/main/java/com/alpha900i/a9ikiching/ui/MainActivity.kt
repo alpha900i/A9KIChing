@@ -1,4 +1,4 @@
-package com.alpha900i.a9ikiching
+package com.alpha900i.a9ikiching.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
