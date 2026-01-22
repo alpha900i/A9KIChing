@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,8 +21,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             A9IKIChingTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
+
                     Greeting(
-                        name = "Android",
+                        name = "Android ${viewModel.repository.getTrigrams().size}-${viewModel.repository.getHexagrams().size}",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

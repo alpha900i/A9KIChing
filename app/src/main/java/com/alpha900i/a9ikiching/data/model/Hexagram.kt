@@ -1,6 +1,9 @@
 package com.alpha900i.a9ikiching.data.model
 
+import kotlinx.serialization.Serializable
+
 //description of single hexagram. Originally stored in file, obtain on initial preload
+@Serializable
 data class Hexagram(
     val order: Int,
     val number: Int,
