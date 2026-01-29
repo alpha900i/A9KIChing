@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">A9IKIChing</string>
+    <string name="title">IChing</string>
+    <string name="clear_button_title">Clear</string>
+    <string name="toss_one_button_title">One</string>
+    <string name="toss_all_button_title">All</string>
+    <string name="blue_coin_content_description">Blue coin</string>
+    <string name="orange_coin_content_description">Orange coin</string>
+    <string name="no_line_content_description">No line</string>
+    <string name="broken_line_content_description">Broken line</string>
+    <string name="unbroken_line_content_description">Unbroken line</string>
 </resources>

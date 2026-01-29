@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color of lines between different sections on the screen -->
+    <attr name="sectionDivisionColor" format="reference|color" />
+
+    <!-- Color of IChing lines -->
+    <attr name="iChingLineColor" format="reference|color" />
+    <!-- Background color of IChing lines -->
+    <attr name="iChingBackgroundLineColor" format="reference|color" />
+
+    <!-- Main color of IChing coins -->
+    <attr name="primaryCoinColor" format="reference|color" />
+    <!-- Alternate color of IChing coins -->
+    <attr name="secondaryCoinColor" format="reference|color" />
+</resources>

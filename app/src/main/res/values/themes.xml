@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.A9IKIChing" parent="android:Theme.Material.Light.NoActionBar">
 
-    <style name="Theme.A9IKIChing" parent="android:Theme.Material.Light.NoActionBar" />
+        <!-- Custom attributes -->
+        <item name="sectionDivisionColor">@color/silver</item>
+        <item name="iChingBackgroundLineColor">@color/silver</item>
+        <item name="iChingLineColor">@color/black</item>
+        <item name="primaryCoinColor">@color/blue_FF</item>
+        <item name="secondaryCoinColor">@color/orange</item>
+    </style>
 </resources>

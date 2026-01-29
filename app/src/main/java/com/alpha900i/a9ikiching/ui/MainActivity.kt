@@ -4,14 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.alpha900i.a9ikiching.R
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,11 +20,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             A9IKIChingTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
-
-                    Greeting(
-                        name = "Android ${viewModel.repository.getTrigrams().size}-${viewModel.repository.getHexagrams().size}",
+                Scaffold(
+                    topBar = {
+                        AppTopBar(title = getString(R.string.title))
+                    },
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    MainScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -34,17 +36,21 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun MainScreen(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxSize(1f)
+    ) {
+        HexagramSection(modifier = Modifier.weight(1f))
+        CoinSection()
+        ButtonSection()
+    }
 }
+
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun MainScreenPreview() {
     A9IKIChingTheme {
-        Greeting("Android")
+        MainScreen()
     }
 }

@@ -1,0 +1,136 @@
+package com.alpha900i.a9ikiching.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.ui.state.LineState
+import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
+
+
+@Composable
+fun HexagramSection(modifier: Modifier = Modifier) {
+    Row(modifier = modifier.fillMaxWidth(1f)) {
+        HexagramView(modifier = Modifier.weight(1f))
+        HexagramView(modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+fun HexagramView(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxHeight(1f)
+    ) {
+        HexagramTextSection(modifier = Modifier.weight(1f))
+        Row(modifier = Modifier.height(IntrinsicSize.Max)) {
+            HexagramLineSection(modifier = Modifier.weight(1f))
+            TrigramSection(modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+fun HexagramTextSection(modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(
+            text = "Title",
+            modifier = Modifier.fillMaxWidth(1f)
+        )
+        Text(
+            text = "Information",
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .weight(1f)
+        )
+    }
+}
+
+@Composable
+fun HexagramLineSection(
+    modifier: Modifier = Modifier,
+    lines: List<LineState> = List(6) { LineState.UNBROKEN }
+) {
+    Column(modifier = modifier) {
+        for (lineState: LineState in lines) {
+            HexagramLine(state = lineState)
+        }
+    }
+}
+
+@Composable
+fun HexagramLine(
+    state: LineState = LineState.NO_LINE
+) {
+    val (drawableResource: Int, contentDescriptionResource: Int) =
+        when (state) {
+            LineState.NO_LINE -> R.drawable.no_line to R.string.no_line_content_description
+            LineState.BROKEN -> R.drawable.broken_line to R.string.broken_line_content_description
+            LineState.UNBROKEN -> R.drawable.unbroken_line to R.string.unbroken_line_content_description
+        }
+    Image(
+        painter = painterResource(drawableResource),
+        contentDescription = stringResource(contentDescriptionResource),
+        contentScale = ContentScale.FillWidth,
+        modifier = Modifier
+            .fillMaxWidth(1f)
+            .height(height = dimensionResource(R.dimen.line_height))
+            .padding(vertical = dimensionResource(R.dimen.line_vertical_padding))
+    )
+}
+
+@Composable
+fun TrigramSection(modifier: Modifier = Modifier) {
+    Column(modifier = modifier) {
+        Text(
+            text = "Title",
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .weight(1f)
+        )
+        Text(
+            text = "Information",
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .weight(1f)
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HexagramSectionPreview() {
+    A9IKIChingTheme {
+        HexagramSection()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun LinesPreview() {
+    A9IKIChingTheme {
+        HexagramLineSection(
+            lines = listOf(
+                LineState.UNBROKEN,
+                LineState.NO_LINE,
+                LineState.UNBROKEN,
+                LineState.BROKEN,
+                LineState.BROKEN,
+                LineState.UNBROKEN
+            )
+        )
+    }
+}
