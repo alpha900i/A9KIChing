@@ -15,12 +15,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.CoinState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 
 @Composable
 fun CoinSection(
-    coins: List<CoinState> = List(3) { CoinState.NO_COIN }
+    coins: List<CoinState> = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN }
 ) {
     Row(
         horizontalArrangement = Arrangement.SpaceEvenly,

@@ -17,6 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.LineState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 
@@ -62,7 +63,7 @@ fun HexagramTextSection(modifier: Modifier = Modifier) {
 @Composable
 fun HexagramLineSection(
     modifier: Modifier = Modifier,
-    lines: List<LineState> = List(6) { LineState.UNBROKEN }
+    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
 ) {
     Column(modifier = modifier) {
         for (lineState: LineState in lines) {

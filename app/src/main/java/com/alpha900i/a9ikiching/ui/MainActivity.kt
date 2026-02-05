@@ -9,9 +9,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 
 class MainActivity : ComponentActivity() {
@@ -40,9 +44,16 @@ fun MainScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxSize(1f)
     ) {
+        val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
+        val uiState: UIState by viewModel.uiState.collectAsState()
         HexagramSection(modifier = Modifier.weight(1f))
-        CoinSection()
-        ButtonSection()
+        CoinSection(coins = uiState.coinStates)
+        ButtonSection(
+            tossMode = uiState.tossMode,
+            tossOneAction = {
+                viewModel.updateCoinStates(coinStates = MainProcessor.tossCoins())
+            }
+        )
     }
 }
 
