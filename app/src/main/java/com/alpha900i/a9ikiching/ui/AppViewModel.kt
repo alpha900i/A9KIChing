@@ -8,6 +8,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.alpha900i.a9ikiching.IChingApplication
 import com.alpha900i.a9ikiching.data.Repository
+import com.alpha900i.a9ikiching.data.model.Hexagram
+import com.alpha900i.a9ikiching.data.model.Trigram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.CoinState
 import com.alpha900i.a9ikiching.ui.state.LineState
@@ -91,6 +93,9 @@ class AppViewModel(
             currentState.copy(coinStates = coinStates)
         }
     }
+
+    fun getTrigram(index: Int): Trigram = repository.getTrigram(index)
+    fun getHexagram(index: Int): Hexagram = repository.getHexagram(index)
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {

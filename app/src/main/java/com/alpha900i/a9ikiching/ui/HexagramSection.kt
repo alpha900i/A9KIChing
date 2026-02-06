@@ -16,7 +16,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.LineState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
@@ -45,30 +47,40 @@ fun HexagramView(
     modifier: Modifier = Modifier,
     lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
 ) {
+    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
     Column(
         modifier = modifier
             .fillMaxHeight(1f)
     ) {
-        HexagramTextSection(modifier = Modifier.weight(1f))
+        HexagramTextSection(
+            hexagram = viewModel.getHexagram(MainProcessor.getHexagramIndex(lines)),
+            modifier = Modifier.weight(1f)
+        )
         Row(modifier = Modifier.height(IntrinsicSize.Max)) {
             HexagramLineSection(
                 modifier = Modifier.weight(1f),
                 lines = lines
             )
-            TrigramSection(modifier = Modifier.weight(1f))
+            TrigramSection(
+                modifier = Modifier.weight(1f),
+                lines = lines
+            )
         }
     }
 }
 
 @Composable
-fun HexagramTextSection(modifier: Modifier = Modifier) {
+fun HexagramTextSection(
+    hexagram: Hexagram,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier = modifier) {
         Text(
-            text = "Title",
+            text = hexagram.getFullTitle(),
             modifier = Modifier.fillMaxWidth(1f)
         )
         Text(
-            text = "Information",
+            text = hexagram.description,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
@@ -110,16 +122,22 @@ fun HexagramLine(
 }
 
 @Composable
-fun TrigramSection(modifier: Modifier = Modifier) {
+fun TrigramSection(
+    modifier: Modifier = Modifier,
+    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
+) {
+    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
+    val lowTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(0, 3)))
+    val highTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
     Column(modifier = modifier) {
         Text(
-            text = "Title",
+            text = lowTrigram.title,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
         )
         Text(
-            text = "Information",
+            text = highTrigram.title,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)

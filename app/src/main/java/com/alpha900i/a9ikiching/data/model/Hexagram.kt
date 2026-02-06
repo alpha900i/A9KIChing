@@ -12,6 +12,9 @@ data class Hexagram(
     val description: String
 ) {
     fun getFullTitle(): String {
+        if (title.isEmpty()) {
+            return ""
+        }
         return "$number. $title ($translatedTitle)";
     }
 }

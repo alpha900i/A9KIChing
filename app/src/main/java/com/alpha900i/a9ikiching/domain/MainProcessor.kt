@@ -40,5 +40,39 @@ class MainProcessor {
             }
             return if (result == 6 || result == 7) LineState.UNBROKEN else LineState.BROKEN
         }
+
+        //getting trigram title from array
+        //index is binary coded by 3 lines. We take sublist from main list
+        fun getTrigramIndex(states: List<LineState>): Int {
+            if (states.contains(LineState.NO_LINE)) {
+                return -1;
+            }
+            var index = 0
+            var multiplier = 1
+            for (state in states) {
+                if (state == LineState.UNBROKEN) {
+                    index += multiplier
+                }
+                multiplier *= 2
+            }
+            return index
+        }
+
+        //getting hexagram title from array
+        //index is binary coded by all 6 lines
+        fun getHexagramIndex(states: List<LineState>): Int {
+            if (states.contains(LineState.NO_LINE)) {
+                return -1;
+            }
+            var index = 0
+            var multiplier = 1
+            for (state in states.reversed()) {
+                if (state == LineState.UNBROKEN) {
+                    index += multiplier
+                }
+                multiplier *= 2
+            }
+            return index
+        }
     }
 }

@@ -6,15 +6,28 @@ import com.alpha900i.a9ikiching.data.model.Trigram
 interface Repository {
     fun loadData()
 
-    fun getTrigrams(): List<Trigram>
-    fun getHexagrams(): List<Hexagram>
+    fun getTrigram(index: Int): Trigram
+    fun getHexagram(index: Int): Hexagram
 }
 
 class ResourceRepository(
     val dataSource: DataSource
-): Repository {
+) : Repository {
     override fun loadData() = dataSource.loadData()
 
-    override fun getTrigrams(): List<Trigram> = dataSource.trigrams
-    override fun getHexagrams(): List<Hexagram> = dataSource.hexagrams
+    override fun getTrigram(index: Int): Trigram {
+        try {
+            return dataSource.trigrams[index]
+        } catch (e: Exception) {
+            return Trigram("", "")
+        }
+    }
+
+    override fun getHexagram(index: Int): Hexagram {
+        try {
+            return dataSource.hexagrams[index]
+        } catch (e: Exception) {
+            return Hexagram(0, 0, "", "", "")
+        }
+    }
 }
