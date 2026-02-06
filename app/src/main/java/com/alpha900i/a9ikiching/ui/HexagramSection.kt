@@ -23,22 +23,38 @@ import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 
 
 @Composable
-fun HexagramSection(modifier: Modifier = Modifier) {
+fun HexagramSection(
+    modifier: Modifier = Modifier,
+    mainLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
+    altLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
+) {
     Row(modifier = modifier.fillMaxWidth(1f)) {
-        HexagramView(modifier = Modifier.weight(1f))
-        HexagramView(modifier = Modifier.weight(1f))
+        HexagramView(
+            modifier = Modifier.weight(1f),
+            lines = mainLines
+        )
+        HexagramView(
+            modifier = Modifier.weight(1f),
+            lines = altLines
+        )
     }
 }
 
 @Composable
-fun HexagramView(modifier: Modifier = Modifier) {
+fun HexagramView(
+    modifier: Modifier = Modifier,
+    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
+) {
     Column(
         modifier = modifier
             .fillMaxHeight(1f)
     ) {
         HexagramTextSection(modifier = Modifier.weight(1f))
         Row(modifier = Modifier.height(IntrinsicSize.Max)) {
-            HexagramLineSection(modifier = Modifier.weight(1f))
+            HexagramLineSection(
+                modifier = Modifier.weight(1f),
+                lines = lines
+            )
             TrigramSection(modifier = Modifier.weight(1f))
         }
     }

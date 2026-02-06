@@ -19,14 +19,16 @@ import kotlinx.coroutines.launch
 
 data class UIState(
     val tossMode: Boolean,
+    val nextLineIndex: Int,
     val coinStates: List<CoinState>,
-    val lineStates: List<LineState>
+    val mainLineStates: List<LineState>,
+    val altLineStates: List<LineState>
 )
 
 
 class AppViewModel(
     val repository: Repository
-): ViewModel() {
+) : ViewModel() {
     init {
         viewModelScope.launch {
             repository.loadData()
@@ -35,10 +37,12 @@ class AppViewModel(
 
     private val _uiState = MutableStateFlow(
         UIState(
-        tossMode = true,
-        coinStates = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
-        lineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE }
-    )
+            tossMode = true,
+            nextLineIndex = 0,
+            coinStates = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
+            mainLineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE },
+            altLineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE }
+        )
     )
     val uiState: StateFlow<UIState> = _uiState.asStateFlow()
     fun updateTossMode(tossMode: Boolean) {
@@ -46,11 +50,42 @@ class AppViewModel(
             currentState.copy(tossMode = tossMode)
         }
     }
-    fun updateLineStates(lineStates: List<LineState>) {
+
+    private fun <T> replaceItem(original: List<T>, index: Int, item: T): List<T> {
+        val mutable = original.toMutableList()
+        mutable[index] = item
+        return mutable
+    }
+    fun addLine(mainState: LineState, altState: LineState) {
         _uiState.update { currentState ->
-            currentState.copy(lineStates = lineStates)
+            currentState.copy(
+                tossMode = (currentState.nextLineIndex < MainProcessor.LINE_COUNT - 1),
+                mainLineStates = replaceItem(
+                    currentState.mainLineStates,
+                    currentState.nextLineIndex,
+                    mainState
+                ),
+                altLineStates = replaceItem(
+                    currentState.altLineStates,
+                    currentState.nextLineIndex,
+                    altState
+                ),
+                nextLineIndex = currentState.nextLineIndex + 1
+            )
         }
     }
+    fun clear() {
+        _uiState.update { currentState ->
+            currentState.copy(
+                tossMode = true,
+                nextLineIndex = 0,
+                coinStates = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
+                mainLineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE },
+                altLineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE }
+            )
+        }
+    }
+
     fun updateCoinStates(coinStates: List<CoinState>) {
         _uiState.update { currentState ->
             currentState.copy(coinStates = coinStates)

@@ -46,12 +46,24 @@ fun MainScreen(modifier: Modifier = Modifier) {
     ) {
         val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
         val uiState: UIState by viewModel.uiState.collectAsState()
-        HexagramSection(modifier = Modifier.weight(1f))
+        HexagramSection(
+            modifier = Modifier.weight(1f),
+            mainLines = uiState.mainLineStates,
+            altLines = uiState.altLineStates
+        )
         CoinSection(coins = uiState.coinStates)
         ButtonSection(
             tossMode = uiState.tossMode,
             tossOneAction = {
-                viewModel.updateCoinStates(coinStates = MainProcessor.tossCoins())
+                val coinStates = MainProcessor.tossCoins()
+                viewModel.updateCoinStates(coinStates = coinStates)
+                viewModel.addLine(
+                    MainProcessor.getPrimaryLine(coinStates),
+                    MainProcessor.getSecondaryLine(coinStates)
+                )
+            },
+            clearAction = {
+                viewModel.clear()
             }
         )
     }
