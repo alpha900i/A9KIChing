@@ -62,6 +62,17 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     MainProcessor.getSecondaryLine(coinStates)
                 )
             },
+            tossAllAction = {
+                val count = MainProcessor.LINE_COUNT - uiState.nextLineIndex;
+                repeat(times = count) {
+                    val coinStates = MainProcessor.tossCoins()
+                    viewModel.updateCoinStates(coinStates = coinStates)
+                    viewModel.addLine(
+                        MainProcessor.getPrimaryLine(coinStates),
+                        MainProcessor.getSecondaryLine(coinStates)
+                    )
+                }
+            },
             clearAction = {
                 viewModel.clear()
             }
