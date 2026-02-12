@@ -49,7 +49,7 @@ class MainProcessor {
             }
             var index = 0
             var multiplier = 1
-            for (state in states) {
+            for (state in states.asReversed()) {
                 if (state == LineState.UNBROKEN) {
                     index += multiplier
                 }

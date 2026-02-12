@@ -94,7 +94,7 @@ fun HexagramLineSection(
     lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
 ) {
     Column(modifier = modifier) {
-        for (lineState: LineState in lines) {
+        for (lineState: LineState in lines.asReversed()) {
             HexagramLine(state = lineState)
         }
     }
@@ -131,13 +131,13 @@ fun TrigramSection(
     val highTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
     Column(modifier = modifier) {
         Text(
-            text = lowTrigram.title,
+            text = highTrigram.title,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
         )
         Text(
-            text = highTrigram.title,
+            text = lowTrigram.title,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
