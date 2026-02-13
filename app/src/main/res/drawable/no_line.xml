@@ -5,5 +5,5 @@
     android:viewportHeight="4">
     <path
         android:pathData="M0,0 h16 v4 h-16z"
-        android:fillColor="?attr/iChingBackgroundLineColor"/>
+        android:fillColor="?attr/iChingNoLineColor"/>
 </vector>

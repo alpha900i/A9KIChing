@@ -7,6 +7,8 @@
     <attr name="iChingLineColor" format="reference|color" />
     <!-- Background color of IChing lines -->
     <attr name="iChingBackgroundLineColor" format="reference|color" />
+    <!-- Color of empty lines. It isn't actually in theme, because we want it to be "default" -->
+    <attr name="iChingNoLineColor" format="reference|color" />
 
     <!-- Main color of IChing coins -->
     <attr name="primaryCoinColor" format="reference|color" />

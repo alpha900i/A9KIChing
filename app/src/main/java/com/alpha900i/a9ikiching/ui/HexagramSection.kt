@@ -8,6 +8,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -18,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.data.MockRepository
 import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.LineState
@@ -75,15 +81,20 @@ fun HexagramTextSection(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        Text(
+        BasicText(
             text = hexagram.getFullTitle(),
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(),
+            style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.fillMaxWidth(1f)
         )
         Text(
             text = hexagram.description,
+            style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
+                .verticalScroll(rememberScrollState())
         )
     }
 }
@@ -130,14 +141,20 @@ fun TrigramSection(
     val lowTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(0, 3)))
     val highTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
     Column(modifier = modifier) {
-        Text(
+        BasicText(
             text = highTrigram.title,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(),
+            style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
         )
-        Text(
+        BasicText(
             text = lowTrigram.title,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(),
+            style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
@@ -145,11 +162,14 @@ fun TrigramSection(
     }
 }
 
+
 @Preview(showBackground = true)
 @Composable
-fun HexagramSectionPreview() {
+fun HexagramTextSectionPreview() {
     A9IKIChingTheme {
-        HexagramSection()
+        HexagramTextSection(
+            hexagram = MockRepository().getHexagram(0)
+        )
     }
 }
 
