@@ -1,13 +1,16 @@
 package com.alpha900i.a9ikiching.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -17,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -36,10 +40,19 @@ fun HexagramSection(
     mainLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
     altLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
 ) {
-    Row(modifier = modifier.fillMaxWidth(1f)) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth(1f)
+    ) {
         HexagramView(
             modifier = Modifier.weight(1f),
             lines = mainLines
+        )
+        Spacer(
+            modifier = Modifier
+                .fillMaxHeight(1f)
+                .background(color = colorResource(R.color.silver))
+                .width(width = dimensionResource(R.dimen.universal_padding))
         )
         HexagramView(
             modifier = Modifier.weight(1f),
@@ -60,11 +73,15 @@ fun HexagramView(
     ) {
         HexagramTextSection(
             hexagram = viewModel.getHexagram(MainProcessor.getHexagramIndex(lines)),
-            modifier = Modifier.weight(1f)
+            modifier = Modifier
+                .weight(1f)
+                .padding(bottom = dimensionResource(R.dimen.universal_padding))
         )
         Row(modifier = Modifier.height(IntrinsicSize.Max)) {
             HexagramLineSection(
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = dimensionResource(R.dimen.universal_padding)),
                 lines = lines
             )
             TrigramSection(
@@ -80,13 +97,23 @@ fun HexagramTextSection(
     hexagram: Hexagram,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier
+            .background(color = colorResource(R.color.white))
+    ) {
         BasicText(
             text = hexagram.getFullTitle(),
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.fillMaxWidth(1f)
+            modifier = Modifier
+                .fillMaxWidth(1f)
+        )
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .background(color = colorResource(R.color.silver))
+                .height(height = dimensionResource(R.dimen.universal_padding))
         )
         Text(
             text = hexagram.description,
@@ -104,7 +131,10 @@ fun HexagramLineSection(
     modifier: Modifier = Modifier,
     lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier
+            .background(color = colorResource(R.color.white))
+    ) {
         for (lineState: LineState in lines.asReversed()) {
             HexagramLine(state = lineState)
         }
@@ -140,7 +170,10 @@ fun TrigramSection(
     val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
     val lowTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(0, 3)))
     val highTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier
+            .background(color = colorResource(R.color.white))
+    ) {
         BasicText(
             text = highTrigram.title,
             maxLines = 1,
@@ -149,6 +182,12 @@ fun TrigramSection(
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
+        )
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .background(color = colorResource(R.color.silver))
+                .height(height = dimensionResource(R.dimen.universal_padding))
         )
         BasicText(
             text = lowTrigram.title,

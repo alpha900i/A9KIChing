@@ -1,6 +1,7 @@
 package com.alpha900i.a9ikiching.ui
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -28,6 +30,7 @@ fun CoinSection(
         modifier = Modifier
             .fillMaxWidth(1f)
             .wrapContentHeight()
+            .background(color = colorResource(R.color.white))
     ) {
         for (coinState: CoinState in coins) {
             Coin(

@@ -3,4 +3,5 @@
     <dimen name="coin_size">64dp</dimen>
     <dimen name="line_height">16dp</dimen>
     <dimen name="line_vertical_padding">4dp</dimen>
+    <dimen name="universal_padding">4dp</dimen>
 </resources>

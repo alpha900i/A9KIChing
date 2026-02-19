@@ -4,14 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
@@ -43,6 +49,8 @@ class MainActivity : ComponentActivity() {
 fun MainScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxSize(1f)
+            .background(color = colorResource(R.color.silver))
+            .padding(all = dimensionResource(R.dimen.universal_padding))
     ) {
         val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
         val uiState: UIState by viewModel.uiState.collectAsState()
@@ -51,7 +59,19 @@ fun MainScreen(modifier: Modifier = Modifier) {
             mainLines = uiState.mainLineStates,
             altLines = uiState.altLineStates
         )
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .background(color = colorResource(R.color.silver))
+                .height(height = dimensionResource(R.dimen.universal_padding))
+        )
         CoinSection(coins = uiState.coinStates)
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth(1f)
+                .background(color = colorResource(R.color.silver))
+                .height(height = dimensionResource(R.dimen.universal_padding))
+        )
         ButtonSection(
             tossMode = uiState.tossMode,
             tossOneAction = {
