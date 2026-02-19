@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme equivalents -->
+    <color name="blue_FF">#FF4A6AFF</color>         <!-- Lighter, less saturated blue -->
+    <color name="blue_88">#FF1E40E0</color>         <!-- Brighter blue for visibility -->
+    <color name="orange">#FFC772</color>            <!-- Softer orange for better contrast -->
+    <color name="silver">#FF303030</color>          <!-- Dark gray for section divisions -->
+
+    <!-- Text/background inversion -->
+    <color name="black">#FFFFFFFF</color>           <!-- Text becomes white -->
+    <color name="white">#FF121212</color>           <!-- Background becomes near-black -->
+</resources>

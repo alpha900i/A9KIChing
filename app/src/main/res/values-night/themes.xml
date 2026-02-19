@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.A9IChing" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/blue_FF</item>
+        <item name="colorPrimaryVariant">@color/blue_88</item>
+        <item name="colorOnPrimary">@color/black</item>\
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/orange</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Status bar with transparency -->
+        <item name="android:statusBarColor">#801E40E0</item>
+
+        <!-- Text and surface colors -->
+        <item name="android:textColorPrimary">@color/black</item>
+        <item name="android:textColorSecondary">@color/blue_88</item>
+        <item name="colorOnSurface">@color/black</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">@color/white</item>
+
+        <!-- Custom attributes -->
+        <item name="sectionDivisionColor">@color/silver</item>
+        <item name="iChingBackgroundLineColor">@color/silver</item>
+        <item name="iChingLineColor">@color/black</item>
+        <item name="primaryCoinColor">@color/blue_FF</item>
+        <item name="secondaryCoinColor">@color/orange</item>
+    </style>
+</resources>

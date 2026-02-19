@@ -105,7 +105,9 @@ fun HexagramTextSection(
             text = hexagram.getFullTitle(),
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                color = MaterialTheme.colorScheme.primary
+            ),
             modifier = Modifier
                 .fillMaxWidth(1f)
         )
@@ -178,7 +180,9 @@ fun TrigramSection(
             text = highTrigram.title,
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                color = MaterialTheme.colorScheme.primary
+            ),
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
@@ -193,7 +197,9 @@ fun TrigramSection(
             text = lowTrigram.title,
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                color = MaterialTheme.colorScheme.primary
+            ),
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
