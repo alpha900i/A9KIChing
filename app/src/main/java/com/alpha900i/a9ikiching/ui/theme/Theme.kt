@@ -8,30 +8,42 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = DarkBaseColors.blueFF,
+    primaryContainer = DarkBaseColors.blue88,
+    onPrimary = DarkBaseColors.black,
+    secondary = DarkBaseColors.orange,
+    onSecondary = DarkBaseColors.white,
+    onSurface = DarkBaseColors.black,
+    onSurfaceVariant = DarkBaseColors.blue88,
+    background = DarkBaseColors.white
+
+    //        <!-- Status bar with transparency -->
+    //        <item name="android:statusBarColor">#801E40E0</item>
 )
+
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = LightBaseColors.blueFF,
+    primaryContainer = LightBaseColors.blue88,
+    onPrimary = LightBaseColors.white,
+    secondary = Teal200,
+    secondaryContainer = Teal700,
+    onSecondary = LightBaseColors.black,
+    onSurface = LightBaseColors.black,
+    onSurfaceVariant = LightBaseColors.blue88,
+    background = LightBaseColors.white
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    //        <!-- Status bar color. -->
+    //        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
 )
 
+
+val LocalAppColors = staticCompositionLocalOf { LightDerivedColors }
 @Composable
 fun A9IKIChingTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -39,19 +51,25 @@ fun A9IKIChingTheme(
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
+    val (colorScheme, appColors) = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            if (darkTheme) dynamicDarkColorScheme(context) to DarkDerivedColors
+            else dynamicLightColorScheme(context) to LightDerivedColors
         }
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+        darkTheme -> DarkColorScheme to DarkDerivedColors
+        else -> LightColorScheme to LightDerivedColors
     }
 
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
-        content = content
+        content = {
+            CompositionLocalProvider(
+                LocalAppColors provides appColors,
+                content = content
+            )
+        }
     )
 }

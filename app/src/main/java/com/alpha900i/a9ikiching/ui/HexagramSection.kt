@@ -20,7 +20,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,6 +31,7 @@ import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.LineState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
+import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
 
 
 @Composable
@@ -51,7 +51,7 @@ fun HexagramSection(
         Spacer(
             modifier = Modifier
                 .fillMaxHeight(1f)
-                .background(color = colorResource(R.color.silver))
+                .background(color = LocalAppColors.current.sectionDivision)
                 .width(width = dimensionResource(R.dimen.universal_padding))
         )
         HexagramView(
@@ -99,14 +99,14 @@ fun HexagramTextSection(
 ) {
     Column(
         modifier = modifier
-            .background(color = colorResource(R.color.white))
+            .background(color = MaterialTheme.colorScheme.background)
     ) {
         BasicText(
             text = hexagram.getFullTitle(),
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall.copy(
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.onSurface
             ),
             modifier = Modifier
                 .fillMaxWidth(1f)
@@ -114,12 +114,14 @@ fun HexagramTextSection(
         Spacer(
             modifier = Modifier
                 .fillMaxWidth(1f)
-                .background(color = colorResource(R.color.silver))
+                .background(color = LocalAppColors.current.sectionDivision)
                 .height(height = dimensionResource(R.dimen.universal_padding))
         )
         Text(
             text = hexagram.description,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                color = MaterialTheme.colorScheme.onSurface
+            ),
             modifier = Modifier
                 .fillMaxWidth(1f)
                 .weight(1f)
@@ -135,7 +137,7 @@ fun HexagramLineSection(
 ) {
     Column(
         modifier = modifier
-            .background(color = colorResource(R.color.white))
+            .background(color = MaterialTheme.colorScheme.background)
     ) {
         for (lineState: LineState in lines.asReversed()) {
             HexagramLine(state = lineState)
@@ -174,14 +176,14 @@ fun TrigramSection(
     val highTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
     Column(
         modifier = modifier
-            .background(color = colorResource(R.color.white))
+            .background(color = MaterialTheme.colorScheme.background)
     ) {
         BasicText(
             text = highTrigram.title,
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall.copy(
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.onSurface
             ),
             modifier = Modifier
                 .fillMaxWidth(1f)
@@ -190,7 +192,7 @@ fun TrigramSection(
         Spacer(
             modifier = Modifier
                 .fillMaxWidth(1f)
-                .background(color = colorResource(R.color.silver))
+                .background(color = LocalAppColors.current.sectionDivision)
                 .height(height = dimensionResource(R.dimen.universal_padding))
         )
         BasicText(
@@ -198,7 +200,7 @@ fun TrigramSection(
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall.copy(
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.onSurface
             ),
             modifier = Modifier
                 .fillMaxWidth(1f)

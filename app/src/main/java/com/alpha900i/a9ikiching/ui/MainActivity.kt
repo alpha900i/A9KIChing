@@ -23,13 +23,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
+import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            A9IKIChingTheme {
+            A9IKIChingTheme(dynamicColor = false) {
                 Scaffold(
                     topBar = {
                         AppTopBar(title = getString(R.string.title))
@@ -49,7 +50,7 @@ class MainActivity : ComponentActivity() {
 fun MainScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxSize(1f)
-            .background(color = colorResource(R.color.silver))
+            .background(color = LocalAppColors.current.sectionDivision)
             .padding(all = dimensionResource(R.dimen.universal_padding))
     ) {
         val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
@@ -62,14 +63,14 @@ fun MainScreen(modifier: Modifier = Modifier) {
         Spacer(
             modifier = Modifier
                 .fillMaxWidth(1f)
-                .background(color = colorResource(R.color.silver))
+                .background(color = LocalAppColors.current.sectionDivision)
                 .height(height = dimensionResource(R.dimen.universal_padding))
         )
         CoinSection(coins = uiState.coinStates)
         Spacer(
             modifier = Modifier
                 .fillMaxWidth(1f)
-                .background(color = colorResource(R.color.silver))
+                .background(color = LocalAppColors.current.sectionDivision)
                 .height(height = dimensionResource(R.dimen.universal_padding))
         )
         ButtonSection(
