@@ -1,6 +1,5 @@
 package com.alpha900i.a9ikiching.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -19,16 +18,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
 import com.alpha900i.a9ikiching.data.MockRepository
 import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.domain.MainProcessor
+import com.alpha900i.a9ikiching.ui.drawable.LineIcon
 import com.alpha900i.a9ikiching.ui.state.LineState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
@@ -140,31 +137,26 @@ fun HexagramLineSection(
             .background(color = MaterialTheme.colorScheme.background)
     ) {
         for (lineState: LineState in lines.asReversed()) {
-            HexagramLine(state = lineState)
+            LineIcon(lineState = lineState)
         }
     }
 }
-
-@Composable
-fun HexagramLine(
-    state: LineState = LineState.NO_LINE
-) {
-    val (drawableResource: Int, contentDescriptionResource: Int) =
-        when (state) {
-            LineState.NO_LINE -> R.drawable.no_line to R.string.no_line_content_description
-            LineState.BROKEN -> R.drawable.broken_line to R.string.broken_line_content_description
-            LineState.UNBROKEN -> R.drawable.unbroken_line to R.string.unbroken_line_content_description
-        }
-    Image(
-        painter = painterResource(drawableResource),
-        contentDescription = stringResource(contentDescriptionResource),
-        contentScale = ContentScale.FillWidth,
-        modifier = Modifier
-            .fillMaxWidth(1f)
-            .height(height = dimensionResource(R.dimen.line_height))
-            .padding(vertical = dimensionResource(R.dimen.line_vertical_padding))
-    )
-}
+//
+//@Composable
+//fun HexagramLine(
+//    state: LineState = LineState.NO_LINE
+//) {
+//
+//    Image(
+//        painter = painterResource(drawableResource),
+//        contentDescription = stringResource(contentDescriptionResource),
+//        contentScale = ContentScale.FillWidth,
+//        modifier = Modifier
+//            .fillMaxWidth(1f)
+//            .height(height = dimensionResource(R.dimen.line_height))
+//            .padding(vertical = dimensionResource(R.dimen.line_vertical_padding))
+//    )
+//}
 
 @Composable
 fun TrigramSection(

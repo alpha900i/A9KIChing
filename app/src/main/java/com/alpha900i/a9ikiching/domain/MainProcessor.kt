@@ -10,7 +10,7 @@ class MainProcessor {
         const val LINE_COUNT: Int = 6
 
         fun tossCoins(): List<CoinState> = List(COIN_COUNT) {
-            if (Random.nextBoolean()) CoinState.BLUE else CoinState.ORANGE
+            if (Random.nextBoolean()) CoinState.TWO_LINES else CoinState.THREE_LINES
         }
 
         //transformation "coins set -> line"
@@ -20,8 +20,8 @@ class MainProcessor {
             var result = 0
             for (coin in coins) {
                 result += when (coin) {
-                    CoinState.BLUE -> 2
-                    CoinState.ORANGE -> 3
+                    CoinState.TWO_LINES -> 2
+                    CoinState.THREE_LINES -> 3
                     CoinState.NO_COIN -> 0
                 }
             }
@@ -33,8 +33,8 @@ class MainProcessor {
             var result = 0
             for (coin in coins) {
                 result += when (coin) {
-                    CoinState.BLUE -> 2
-                    CoinState.ORANGE -> 3
+                    CoinState.TWO_LINES -> 2
+                    CoinState.THREE_LINES -> 3
                     CoinState.NO_COIN -> 0
                 }
             }
