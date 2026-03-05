@@ -141,22 +141,6 @@ fun HexagramLineSection(
         }
     }
 }
-//
-//@Composable
-//fun HexagramLine(
-//    state: LineState = LineState.NO_LINE
-//) {
-//
-//    Image(
-//        painter = painterResource(drawableResource),
-//        contentDescription = stringResource(contentDescriptionResource),
-//        contentScale = ContentScale.FillWidth,
-//        modifier = Modifier
-//            .fillMaxWidth(1f)
-//            .height(height = dimensionResource(R.dimen.line_height))
-//            .padding(vertical = dimensionResource(R.dimen.line_vertical_padding))
-//    )
-//}
 
 @Composable
 fun TrigramSection(
