@@ -75,22 +75,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
         ButtonSection(
             tossMode = uiState.tossMode,
             tossOneAction = {
-                val coinStates = MainProcessor.tossCoins()
-                viewModel.updateCoinStates(coinStates = coinStates)
-                viewModel.addLine(
-                    MainProcessor.getPrimaryLine(coinStates),
-                    MainProcessor.getSecondaryLine(coinStates)
-                )
+                tossOne(viewModel)
             },
             tossAllAction = {
                 val count = MainProcessor.LINE_COUNT - uiState.nextLineIndex;
                 repeat(times = count) {
-                    val coinStates = MainProcessor.tossCoins()
-                    viewModel.updateCoinStates(coinStates = coinStates)
-                    viewModel.addLine(
-                        MainProcessor.getPrimaryLine(coinStates),
-                        MainProcessor.getSecondaryLine(coinStates)
-                    )
+                    tossOne(viewModel)
                 }
             },
             clearAction = {
@@ -98,6 +88,15 @@ fun MainScreen(modifier: Modifier = Modifier) {
             }
         )
     }
+}
+
+private fun tossOne(viewModel: AppViewModel) {
+    val coinStates = MainProcessor.tossCoins()
+    viewModel.updateCoinStates(coinStates = coinStates)
+    viewModel.addLine(
+        MainProcessor.getPrimaryLine(coinStates),
+        MainProcessor.getSecondaryLine(coinStates)
+    )
 }
 
 
