@@ -20,6 +20,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
+import com.alpha900i.a9ikiching.data.MockRepository
+import com.alpha900i.a9ikiching.data.model.Hexagram
+import com.alpha900i.a9ikiching.data.model.Trigram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
@@ -36,7 +39,7 @@ class MainActivity : ComponentActivity() {
                     },
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
-                    MainScreen(
+                    StatefulMainScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -44,20 +47,52 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
 @Composable
-fun MainScreen(modifier: Modifier = Modifier) {
+fun StatefulMainScreen(
+    modifier: Modifier = Modifier
+) {
+    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
+    val uiState: UIState by viewModel.uiState.collectAsState()
+    MainScreen(
+        modifier = modifier,
+        uiState = uiState,
+        tossOneAction = {
+            tossOne(viewModel)
+        },
+        tossAllAction = {
+            val count = MainProcessor.LINE_COUNT - uiState.nextLineIndex
+            repeat(times = count) {
+                tossOne(viewModel)
+            }
+        },
+        clearAction = {
+            viewModel.clear()
+        },
+        hexagramProvider = viewModel::getHexagram,
+        trigramProvider = viewModel::getTrigram
+    )
+}
+@Composable
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    uiState: UIState,
+    tossOneAction: () -> Unit = {},
+    tossAllAction: () -> Unit = {},
+    clearAction: () -> Unit = {},
+    hexagramProvider: (Int) -> Hexagram? = { null },
+    trigramProvider: (Int) -> Trigram? = { null }
+) {
     Column(
         modifier = modifier.fillMaxSize(1f)
             .background(color = LocalAppColors.current.sectionDivision)
             .padding(all = dimensionResource(R.dimen.universal_padding))
     ) {
-        val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
-        val uiState: UIState by viewModel.uiState.collectAsState()
         HexagramSection(
             modifier = Modifier.weight(1f),
             mainLines = uiState.mainLineStates,
-            altLines = uiState.altLineStates
+            altLines = uiState.altLineStates,
+            hexagramProvider = hexagramProvider,
+            trigramProvider = trigramProvider
         )
         Spacer(
             modifier = Modifier
@@ -74,18 +109,9 @@ fun MainScreen(modifier: Modifier = Modifier) {
         )
         ButtonSection(
             tossMode = uiState.tossMode,
-            tossOneAction = {
-                tossOne(viewModel)
-            },
-            tossAllAction = {
-                val count = MainProcessor.LINE_COUNT - uiState.nextLineIndex;
-                repeat(times = count) {
-                    tossOne(viewModel)
-                }
-            },
-            clearAction = {
-                viewModel.clear()
-            }
+            tossOneAction = tossOneAction,
+            tossAllAction = tossAllAction,
+            clearAction = clearAction
         )
     }
 }
@@ -103,7 +129,22 @@ private fun tossOne(viewModel: AppViewModel) {
 @Preview(showBackground = true)
 @Composable
 fun MainScreenPreview() {
+    val mockRepository = MockRepository()
     A9IKIChingTheme {
-        MainScreen()
+        MainScreen(
+            uiState = UIState(
+                tossMode = true,
+                nextLineIndex = 3,
+                coinStates = PreviewData.coins101,
+                mainLineStates = PreviewData.lines110011,
+                altLineStates = PreviewData.lines001100
+            ),
+            hexagramProvider = {
+                mockRepository.getHexagram(it)
+            },
+            trigramProvider = {
+                mockRepository.getTrigram(it)
+            }
+        )
     }
 }

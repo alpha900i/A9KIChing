@@ -55,7 +55,7 @@ fun Coin(
 fun Coins101Preview() {
     A9IKIChingTheme {
         CoinSection(
-            coins = listOf(CoinState.TWO_LINES, CoinState.THREE_LINES, CoinState.TWO_LINES)
+            coins = PreviewData.coins101
         )
     }
 }
@@ -65,7 +65,7 @@ fun Coins101Preview() {
 fun Coins010Preview() {
     A9IKIChingTheme {
         CoinSection(
-            coins = listOf(CoinState.THREE_LINES, CoinState.TWO_LINES, CoinState.THREE_LINES)
+            coins = PreviewData.coins010
         )
     }
 }
@@ -75,7 +75,7 @@ fun Coins010Preview() {
 fun Coins1X0Preview() {
     A9IKIChingTheme {
         CoinSection(
-            coins = listOf(CoinState.TWO_LINES, CoinState.NO_COIN, CoinState.THREE_LINES)
+            coins = PreviewData.coins1X0
         )
     }
 }

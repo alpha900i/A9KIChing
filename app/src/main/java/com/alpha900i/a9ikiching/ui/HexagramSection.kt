@@ -20,10 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alpha900i.a9ikiching.R
 import com.alpha900i.a9ikiching.data.MockRepository
 import com.alpha900i.a9ikiching.data.model.Hexagram
+import com.alpha900i.a9ikiching.data.model.Trigram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.drawable.LineIcon
 import com.alpha900i.a9ikiching.ui.state.LineState
@@ -35,7 +35,9 @@ import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
 fun HexagramSection(
     modifier: Modifier = Modifier,
     mainLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
-    altLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
+    altLines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
+    hexagramProvider: (Int) -> Hexagram?,
+    trigramProvider: (Int) -> Trigram?
 ) {
     Row(
         modifier = modifier
@@ -43,7 +45,9 @@ fun HexagramSection(
     ) {
         HexagramView(
             modifier = Modifier.weight(1f),
-            lines = mainLines
+            lines = mainLines,
+            hexagramProvider = hexagramProvider,
+            trigramProvider = trigramProvider
         )
         Spacer(
             modifier = Modifier
@@ -53,7 +57,9 @@ fun HexagramSection(
         )
         HexagramView(
             modifier = Modifier.weight(1f),
-            lines = altLines
+            lines = altLines,
+            hexagramProvider = hexagramProvider,
+            trigramProvider = trigramProvider
         )
     }
 }
@@ -61,15 +67,16 @@ fun HexagramSection(
 @Composable
 fun HexagramView(
     modifier: Modifier = Modifier,
-    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
+    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
+    hexagramProvider: (Int) -> Hexagram?,
+    trigramProvider: (Int) -> Trigram?
 ) {
-    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
     Column(
         modifier = modifier
             .fillMaxHeight(1f)
     ) {
         HexagramTextSection(
-            hexagram = viewModel.getHexagram(MainProcessor.getHexagramIndex(lines)),
+            hexagram = hexagramProvider(MainProcessor.getHexagramIndex(lines)),
             modifier = Modifier
                 .weight(1f)
                 .padding(bottom = dimensionResource(R.dimen.universal_padding))
@@ -83,7 +90,8 @@ fun HexagramView(
             )
             TrigramSection(
                 modifier = Modifier.weight(1f),
-                lines = lines
+                lines = lines,
+                trigramProvider = trigramProvider
             )
         }
     }
@@ -145,11 +153,11 @@ fun HexagramLineSection(
 @Composable
 fun TrigramSection(
     modifier: Modifier = Modifier,
-    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN }
+    lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
+    trigramProvider: (Int) -> Trigram?
 ) {
-    val viewModel: AppViewModel = viewModel(factory = AppViewModel.Factory)
-    val lowTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(0, 3)))
-    val highTrigram = viewModel.getTrigram(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
+    val lowTrigram = trigramProvider(MainProcessor.getTrigramIndex(lines.subList(0, 3)))
+    val highTrigram = trigramProvider(MainProcessor.getTrigramIndex(lines.subList(3, 6)))
     Column(
         modifier = modifier
             .background(color = MaterialTheme.colorScheme.background)
@@ -185,30 +193,16 @@ fun TrigramSection(
     }
 }
 
-
 @Preview(showBackground = true)
 @Composable
-fun HexagramTextSectionPreview() {
+fun HexagramViewPreview() {
+    val mockRepository = MockRepository()
     A9IKIChingTheme {
-        HexagramTextSection(
-            hexagram = MockRepository().getHexagram(0)
-        )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun LinesPreview() {
-    A9IKIChingTheme {
-        HexagramLineSection(
-            lines = listOf(
-                LineState.UNBROKEN,
-                LineState.NO_LINE,
-                LineState.UNBROKEN,
-                LineState.BROKEN,
-                LineState.BROKEN,
-                LineState.UNBROKEN
-            )
+        HexagramView(
+            modifier = Modifier,
+            lines = PreviewData.lines110011,
+            hexagramProvider = { mockRepository.getHexagram(it) },
+            trigramProvider = { mockRepository.getTrigram(it) },
         )
     }
 }

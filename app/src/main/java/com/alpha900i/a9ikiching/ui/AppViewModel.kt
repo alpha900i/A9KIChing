@@ -20,11 +20,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class UIState(
-    val tossMode: Boolean,
-    val nextLineIndex: Int,
-    val coinStates: List<CoinState>,
-    val mainLineStates: List<LineState>,
-    val altLineStates: List<LineState>
+    val tossMode: Boolean = true,
+    val nextLineIndex: Int = 0,
+    val coinStates: List<CoinState> = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
+    val mainLineStates: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE },
+    val altLineStates: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE }
 )
 
 
@@ -38,13 +38,7 @@ class AppViewModel(
     }
 
     private val _uiState = MutableStateFlow(
-        UIState(
-            tossMode = true,
-            nextLineIndex = 0,
-            coinStates = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
-            mainLineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE },
-            altLineStates = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE }
-        )
+        UIState()
     )
     val uiState: StateFlow<UIState> = _uiState.asStateFlow()
     fun updateTossMode(tossMode: Boolean) {
