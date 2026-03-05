@@ -91,7 +91,7 @@ fun HexagramView(
 
 @Composable
 fun HexagramTextSection(
-    hexagram: Hexagram,
+    hexagram: Hexagram?,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -99,7 +99,7 @@ fun HexagramTextSection(
             .background(color = MaterialTheme.colorScheme.background)
     ) {
         BasicText(
-            text = hexagram.getFullTitle(),
+            text = hexagram?.getFullTitle() ?: "",
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall.copy(
@@ -115,7 +115,7 @@ fun HexagramTextSection(
                 .height(height = dimensionResource(R.dimen.universal_padding))
         )
         Text(
-            text = hexagram.description,
+            text = hexagram?.description ?: "",
             style = MaterialTheme.typography.bodyMedium.copy(
                 color = MaterialTheme.colorScheme.onSurface
             ),
@@ -171,7 +171,7 @@ fun TrigramSection(
             .background(color = MaterialTheme.colorScheme.background)
     ) {
         BasicText(
-            text = highTrigram.title,
+            text = highTrigram?.title ?: "",
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall.copy(
@@ -188,7 +188,7 @@ fun TrigramSection(
                 .height(height = dimensionResource(R.dimen.universal_padding))
         )
         BasicText(
-            text = lowTrigram.title,
+            text = lowTrigram?.title ?: "",
             maxLines = 1,
             autoSize = TextAutoSize.StepBased(),
             style = MaterialTheme.typography.headlineSmall.copy(

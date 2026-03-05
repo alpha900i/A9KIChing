@@ -94,8 +94,8 @@ class AppViewModel(
         }
     }
 
-    fun getTrigram(index: Int): Trigram = repository.getTrigram(index)
-    fun getHexagram(index: Int): Hexagram = repository.getHexagram(index)
+    fun getTrigram(index: Int): Trigram? = repository.getTrigram(index)
+    fun getHexagram(index: Int): Hexagram? = repository.getHexagram(index)
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
