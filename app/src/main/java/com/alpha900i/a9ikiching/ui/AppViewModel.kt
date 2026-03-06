@@ -13,6 +13,7 @@ import com.alpha900i.a9ikiching.data.model.Trigram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.CoinState
 import com.alpha900i.a9ikiching.ui.state.LineState
+import com.alpha900i.a9ikiching.util.withItemAt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,22 +48,15 @@ class AppViewModel(
         }
     }
 
-    private fun <T> replaceItem(original: List<T>, index: Int, item: T): List<T> {
-        val mutable = original.toMutableList()
-        mutable[index] = item
-        return mutable
-    }
     fun addLine(mainState: LineState, altState: LineState) {
         _uiState.update { currentState ->
             currentState.copy(
                 tossMode = (currentState.nextLineIndex < MainProcessor.LINE_COUNT - 1),
-                mainLineStates = replaceItem(
-                    currentState.mainLineStates,
+                mainLineStates = currentState.mainLineStates.withItemAt(
                     currentState.nextLineIndex,
                     mainState
                 ),
-                altLineStates = replaceItem(
-                    currentState.altLineStates,
+                altLineStates = currentState.altLineStates.withItemAt(
                     currentState.nextLineIndex,
                     altState
                 ),
