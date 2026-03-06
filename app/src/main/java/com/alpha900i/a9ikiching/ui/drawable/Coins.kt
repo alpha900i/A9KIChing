@@ -8,7 +8,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.alpha900i.a9ikiching.R
 import com.alpha900i.a9ikiching.ui.state.CoinState
 import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
 
@@ -25,9 +27,15 @@ fun CoinIcon(
             secondaryColor = colors.secondaryCoin
         )
     }
+    val contentDescriptionResource: Int =
+        when (coinState) {
+            CoinState.NO_COIN -> R.string.no_coin_content_description
+            CoinState.TWO_LINES -> R.string.blue_coin_content_description
+            CoinState.THREE_LINES -> R.string.orange_coin_content_description
+        }
     Icon(
         imageVector = icon,
-        contentDescription = null,
+        contentDescription = stringResource(contentDescriptionResource),
         tint = Color.Unspecified,
         modifier = modifier
     )
