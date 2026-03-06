@@ -35,7 +35,7 @@ class AppViewModel(
 ) : ViewModel() {
     init {
         viewModelScope.launch {
-            repository.loadData()
+            repository.ensureLoaded()
         }
     }
 

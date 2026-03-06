@@ -4,14 +4,19 @@ import android.content.Context
 import com.alpha900i.a9ikiching.R
 import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.data.model.Trigram
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 class DataSource(
-    val context: Context,
-    var trigrams: List<Trigram> = listOf(),
-    var hexagrams: List<Hexagram> = listOf()
+    val context: Context
 ) {
-    fun loadData() {
+    @Volatile
+    var trigrams: List<Trigram> = listOf()
+    @Volatile
+    var hexagrams: List<Hexagram> = listOf()
+
+    suspend fun loadData() = withContext(Dispatchers.IO) {
         loadHexagrams(context)
         loadTrigrams(context)
     }

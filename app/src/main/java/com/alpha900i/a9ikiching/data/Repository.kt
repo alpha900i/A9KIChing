@@ -2,25 +2,37 @@ package com.alpha900i.a9ikiching.data
 
 import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.data.model.Trigram
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 interface Repository {
-    fun loadData()
-
     fun getTrigram(index: Int): Trigram?
     fun getHexagram(index: Int): Hexagram?
+    suspend fun ensureLoaded()
 }
 
 class ResourceRepository(
     val dataSource: DataSource
 ) : Repository {
-    override fun loadData() = dataSource.loadData()
+    private val mutex = Mutex()
+    private var isLoaded = false
+
+    override suspend fun ensureLoaded() {
+        mutex.withLock {
+            if (!isLoaded) {
+                dataSource.loadData()
+                isLoaded = true
+            }
+        }
+    }
+
 
     override fun getTrigram(index: Int): Trigram? = dataSource.trigrams.getOrNull(index)
     override fun getHexagram(index: Int): Hexagram? = dataSource.hexagrams.getOrNull(index)
 }
 
 class MockRepository() : Repository {
-    override fun loadData() { }
+    override suspend fun ensureLoaded() { }
 
     override fun getTrigram(index: Int): Trigram {
         return Trigram("10", "Пуф (пуфик)")
