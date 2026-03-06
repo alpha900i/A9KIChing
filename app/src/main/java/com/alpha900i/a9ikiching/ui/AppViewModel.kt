@@ -43,11 +43,6 @@ class AppViewModel(
         UIState()
     )
     val uiState: StateFlow<UIState> = _uiState.asStateFlow()
-    fun updateTossMode(tossMode: Boolean) {
-        _uiState.update { currentState ->
-            currentState.copy(tossMode = tossMode)
-        }
-    }
 
     fun addLine(mainState: LineState, altState: LineState) {
         _uiState.update { currentState ->
