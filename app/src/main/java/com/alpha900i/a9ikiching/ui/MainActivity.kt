@@ -24,6 +24,8 @@ import com.alpha900i.a9ikiching.data.MockRepository
 import com.alpha900i.a9ikiching.data.model.Hexagram
 import com.alpha900i.a9ikiching.data.model.Trigram
 import com.alpha900i.a9ikiching.domain.MainProcessor
+import com.alpha900i.a9ikiching.ui.state.CoinState
+import com.alpha900i.a9ikiching.ui.state.LineState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
 
@@ -57,13 +59,31 @@ fun StatefulMainScreen(
         modifier = modifier,
         uiState = uiState,
         tossOneAction = {
-            tossOne(viewModel)
+            val coinStates = MainProcessor.tossCoins()
+            viewModel.updateCoinStates(coinStates = coinStates)
+            viewModel.addLine(
+                MainProcessor.getMainLine(coinStates),
+                MainProcessor.getAlternativeLine(coinStates)
+            )
         },
+        //yes, some of tossAll logic directly repeats tossOne
+        //but we can't just repeat tossOne multiple times - it would recompose on each of them, which
+        //is suboptimal. Instead we update data in a bunch
         tossAllAction = {
             val count = MainProcessor.LINE_COUNT - uiState.nextLineIndex
+            var coinStates: List<CoinState> = listOf()
+            val mainLines: MutableList<LineState> = mutableListOf()
+            val altLines: MutableList<LineState> = mutableListOf()
             repeat(times = count) {
-                tossOne(viewModel)
+                coinStates = MainProcessor.tossCoins()
+                mainLines.add(MainProcessor.getMainLine(coinStates))
+                altLines.add(MainProcessor.getAlternativeLine(coinStates))
             }
+            viewModel.addLines(
+                mainStates = mainLines,
+                altStates = altLines
+            )
+            viewModel.updateCoinStates(coinStates = coinStates)
         },
         clearAction = {
             viewModel.clear()
@@ -115,16 +135,6 @@ fun MainScreen(
         )
     }
 }
-
-private fun tossOne(viewModel: AppViewModel) {
-    val coinStates = MainProcessor.tossCoins()
-    viewModel.updateCoinStates(coinStates = coinStates)
-    viewModel.addLine(
-        MainProcessor.getPrimaryLine(coinStates),
-        MainProcessor.getSecondaryLine(coinStates)
-    )
-}
-
 
 @Preview(showBackground = true)
 @Composable

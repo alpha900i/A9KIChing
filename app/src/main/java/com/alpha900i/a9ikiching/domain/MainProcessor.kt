@@ -16,7 +16,7 @@ class MainProcessor {
         //transformation "coins set -> line"
         //each coin is 2 (if true) or 3 (if false)
         //there are 4 possible sums, but for now they are grouped into 2 results
-        fun getPrimaryLine(coins: List<CoinState>): LineState {
+        fun getMainLine(coins: List<CoinState>): LineState {
             var result = 0
             for (coin in coins) {
                 result += when (coin) {
@@ -28,8 +28,8 @@ class MainProcessor {
             return if (result == 7 || result == 9) LineState.UNBROKEN else LineState.BROKEN
         }
 
-        //for secondary line we transform "old" lines - so, 6 and 9 - into their opposites
-        fun getSecondaryLine(coins: List<CoinState>): LineState {
+        //for alternative line we transform "old" lines - so, 6 and 9 - into their opposites
+        fun getAlternativeLine(coins: List<CoinState>): LineState {
             var result = 0
             for (coin in coins) {
                 result += when (coin) {

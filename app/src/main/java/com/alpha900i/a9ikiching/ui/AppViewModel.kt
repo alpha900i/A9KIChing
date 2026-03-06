@@ -13,7 +13,8 @@ import com.alpha900i.a9ikiching.data.model.Trigram
 import com.alpha900i.a9ikiching.domain.MainProcessor
 import com.alpha900i.a9ikiching.ui.state.CoinState
 import com.alpha900i.a9ikiching.ui.state.LineState
-import com.alpha900i.a9ikiching.util.withItemAt
+import com.alpha900i.a9ikiching.util.replaceAt
+import com.alpha900i.a9ikiching.util.replaceRange
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,13 +53,29 @@ class AppViewModel(
         _uiState.update { currentState ->
             currentState.copy(
                 tossMode = (currentState.nextLineIndex < MainProcessor.LINE_COUNT - 1),
-                mainLineStates = currentState.mainLineStates.withItemAt(
+                mainLineStates = currentState.mainLineStates.replaceAt(
                     currentState.nextLineIndex,
                     mainState
                 ),
-                altLineStates = currentState.altLineStates.withItemAt(
+                altLineStates = currentState.altLineStates.replaceAt(
                     currentState.nextLineIndex,
                     altState
+                ),
+                nextLineIndex = currentState.nextLineIndex + 1
+            )
+        }
+    }
+    fun addLines(mainStates: List<LineState>, altStates: List<LineState>) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                tossMode = (currentState.nextLineIndex < MainProcessor.LINE_COUNT - mainStates.size),
+                mainLineStates = currentState.mainLineStates.replaceRange(
+                    currentState.nextLineIndex,
+                    mainStates
+                ),
+                altLineStates = currentState.altLineStates.replaceRange(
+                    currentState.nextLineIndex,
+                    altStates
                 ),
                 nextLineIndex = currentState.nextLineIndex + 1
             )
