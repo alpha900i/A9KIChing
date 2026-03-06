@@ -15,21 +15,8 @@ class ResourceRepository(
 ) : Repository {
     override fun loadData() = dataSource.loadData()
 
-    override fun getTrigram(index: Int): Trigram? {
-        return try {
-            dataSource.trigrams[index]
-        } catch (e: Exception) {
-            null
-        }
-    }
-
-    override fun getHexagram(index: Int): Hexagram? {
-        return try {
-            dataSource.hexagrams[index]
-        } catch (e: Exception) {
-            null
-        }
-    }
+    override fun getTrigram(index: Int): Trigram? = dataSource.trigrams.getOrNull(index)
+    override fun getHexagram(index: Int): Hexagram? = dataSource.hexagrams.getOrNull(index)
 }
 
 class MockRepository() : Repository {
