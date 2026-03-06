@@ -9,6 +9,7 @@ interface Repository {
     fun getTrigram(index: Int): Trigram?
     fun getHexagram(index: Int): Hexagram?
     suspend fun ensureLoaded()
+    fun isLoaded(): Boolean
 }
 
 class ResourceRepository(
@@ -26,13 +27,14 @@ class ResourceRepository(
         }
     }
 
-
+    override fun isLoaded(): Boolean = isLoaded
     override fun getTrigram(index: Int): Trigram? = dataSource.trigrams.getOrNull(index)
     override fun getHexagram(index: Int): Hexagram? = dataSource.hexagrams.getOrNull(index)
 }
 
 class MockRepository() : Repository {
     override suspend fun ensureLoaded() { }
+    override fun isLoaded() = true
 
     override fun getTrigram(index: Int): Trigram {
         return Trigram("10", "Пуф (пуфик)")

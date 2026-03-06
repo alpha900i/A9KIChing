@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class UIState(
+    val isLoading: Boolean = false,
     val tossMode: Boolean = true,
     val nextLineIndex: Int = 0,
     val coinStates: List<CoinState> = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
@@ -33,15 +34,25 @@ data class UIState(
 class AppViewModel(
     val repository: Repository
 ) : ViewModel() {
-    init {
-        viewModelScope.launch {
-            repository.ensureLoaded()
-        }
-    }
-
     private val _uiState = MutableStateFlow(
         UIState()
     )
+    init {
+        viewModelScope.launch {
+            //there would be no race condition here - inside coroutine
+            //suspends are executed sequentially
+            if (!repository.isLoaded()) {
+                _uiState.update { currentState ->
+                    currentState.copy(isLoading = true)
+                }
+                repository.ensureLoaded()
+            }
+            _uiState.update { currentState ->
+                currentState.copy(isLoading = false)
+            }
+        }
+    }
+
     val uiState: StateFlow<UIState> = _uiState.asStateFlow()
 
     fun addLine(mainState: LineState, altState: LineState) {

@@ -5,16 +5,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -102,37 +106,47 @@ fun MainScreen(
     hexagramProvider: (Int) -> Hexagram? = { null },
     trigramProvider: (Int) -> Trigram? = { null }
 ) {
-    Column(
-        modifier = modifier.fillMaxSize(1f)
-            .background(color = LocalAppColors.current.sectionDivision)
-            .padding(all = dimensionResource(R.dimen.universal_padding))
-    ) {
-        HexagramSection(
-            modifier = Modifier.weight(1f),
-            mainLines = uiState.mainLineStates,
-            altLines = uiState.altLineStates,
-            hexagramProvider = hexagramProvider,
-            trigramProvider = trigramProvider
-        )
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth(1f)
+    Box(contentAlignment = Alignment.Center) {
+        Column(
+            modifier = modifier
+                .fillMaxSize(1f)
                 .background(color = LocalAppColors.current.sectionDivision)
-                .height(height = dimensionResource(R.dimen.universal_padding))
-        )
-        CoinSection(coins = uiState.coinStates)
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth(1f)
-                .background(color = LocalAppColors.current.sectionDivision)
-                .height(height = dimensionResource(R.dimen.universal_padding))
-        )
-        ButtonSection(
-            tossMode = uiState.tossMode,
-            tossOneAction = tossOneAction,
-            tossAllAction = tossAllAction,
-            clearAction = clearAction
-        )
+                .padding(all = dimensionResource(R.dimen.universal_padding))
+        ) {
+            HexagramSection(
+                modifier = Modifier.weight(1f),
+                mainLines = uiState.mainLineStates,
+                altLines = uiState.altLineStates,
+                hexagramProvider = hexagramProvider,
+                trigramProvider = trigramProvider
+            )
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth(1f)
+                    .background(color = LocalAppColors.current.sectionDivision)
+                    .height(height = dimensionResource(R.dimen.universal_padding))
+            )
+            CoinSection(coins = uiState.coinStates)
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth(1f)
+                    .background(color = LocalAppColors.current.sectionDivision)
+                    .height(height = dimensionResource(R.dimen.universal_padding))
+            )
+            ButtonSection(
+                tossMode = uiState.tossMode,
+                tossOneAction = tossOneAction,
+                tossAllAction = tossAllAction,
+                clearAction = clearAction
+            )
+        }
+        if (uiState.isLoading) {
+            Box(
+                modifier = Modifier.wrapContentSize(Alignment.Center)
+            ) {
+                CircularProgressIndicator()
+            }
+        }
     }
 }
 
