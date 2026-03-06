@@ -17,8 +17,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -32,7 +30,6 @@ import com.alpha900i.a9ikiching.ui.drawable.LineIcon
 import com.alpha900i.a9ikiching.ui.state.LineState
 import com.alpha900i.a9ikiching.ui.theme.A9IKIChingTheme
 import com.alpha900i.a9ikiching.ui.theme.LocalAppColors
-
 
 @Composable
 fun HexagramSection(
@@ -74,15 +71,14 @@ fun HexagramView(
     hexagramProvider: (Int) -> Hexagram?,
     trigramProvider: (Int) -> Trigram?
 ) {
-    val hexagram by remember(lines) {
-        derivedStateOf {
-            hexagramProvider(
-                MainProcessor.getHexagramIndex(
-                    lines
-                )
+    val hexagram: Hexagram? = remember(lines) {
+        hexagramProvider(
+            MainProcessor.getHexagramIndex(
+                lines
             )
-        }
+        )
     }
+
     Column(
         modifier = modifier
             .fillMaxHeight(1f)
@@ -168,32 +164,19 @@ fun TrigramSection(
     lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
     trigramProvider: (Int) -> Trigram?
 ) {
-    //    val hexagram by remember(lines) {
-    //        derivedStateOf {
-    //            hexagramProvider(
-    //                MainProcessor.getHexagramIndex(
-    //                    lines
-    //                )
-    //            )
-    //        }
-    //    }
-    val lowTrigram by remember(lines.subList(0, 3)) {
-        derivedStateOf {
-            trigramProvider(
-                MainProcessor.getTrigramIndex(
-                    lines.subList(0, 3)
-                )
+    val lowTrigram: Trigram? = remember(lines) {
+        trigramProvider(
+            MainProcessor.getTrigramIndex(
+                lines.subList(0, 3)
             )
-        }
+        )
     }
-    val highTrigram by remember(lines.subList(3, 6)) {
-        derivedStateOf {
-            trigramProvider(
-                MainProcessor.getTrigramIndex(
-                    lines.subList(3, 6)
-                )
+    val highTrigram: Trigram? =  remember(lines) {
+        trigramProvider(
+            MainProcessor.getTrigramIndex(
+                lines.subList(3, 6)
             )
-        }
+        )
     }
     Column(
         modifier = modifier
