@@ -15,12 +15,12 @@ import androidx.compose.ui.platform.LocalContext
 private val DarkColorScheme = darkColorScheme(
     primary = DarkBaseColors.blueFF,
     primaryContainer = DarkBaseColors.blue88,
-    onPrimary = DarkBaseColors.black,
+    onPrimary = DarkBaseColors.textColor,
     secondary = DarkBaseColors.orange,
-    onSecondary = DarkBaseColors.white,
-    onSurface = DarkBaseColors.black,
+    onSecondary = DarkBaseColors.backgroundColor,
+    onSurface = DarkBaseColors.textColor,
     onSurfaceVariant = DarkBaseColors.blue88,
-    background = DarkBaseColors.white
+    background = DarkBaseColors.backgroundColor
 
     //        <!-- Status bar with transparency -->
     //        <item name="android:statusBarColor">#801E40E0</item>
@@ -30,13 +30,13 @@ private val DarkColorScheme = darkColorScheme(
 private val LightColorScheme = lightColorScheme(
     primary = LightBaseColors.blueFF,
     primaryContainer = LightBaseColors.blue88,
-    onPrimary = LightBaseColors.white,
+    onPrimary = LightBaseColors.backgroundColor,
     secondary = Teal200,
     secondaryContainer = Teal700,
-    onSecondary = LightBaseColors.black,
-    onSurface = LightBaseColors.black,
+    onSecondary = LightBaseColors.textColor,
+    onSurface = LightBaseColors.textColor,
     onSurfaceVariant = LightBaseColors.blue88,
-    background = LightBaseColors.white
+    background = LightBaseColors.backgroundColor
 
     //        <!-- Status bar color. -->
     //        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>

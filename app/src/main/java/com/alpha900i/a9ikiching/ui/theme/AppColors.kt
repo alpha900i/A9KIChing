@@ -3,8 +3,8 @@ package com.alpha900i.a9ikiching.ui.theme
 import androidx.compose.ui.graphics.Color
 
 data class BaseColors(
-    val black: Color,
-    val white: Color,
+    val textColor: Color,
+    val backgroundColor: Color,
     val blueFF: Color,
     val blue88: Color,
     val orange: Color,
@@ -20,8 +20,8 @@ data class DerivedColors(
 )
 
 val LightBaseColors = BaseColors(
-    black = Color(0xFF000000),
-    white = Color(0xFFFFFFFF),
+    textColor = Color(0xFF000000),
+    backgroundColor = Color(0xFFFFFFFF),
     blueFF = Color(0xFF0000FF),
     blue88 = Color(0xFF000088),
     orange = Color(0xFFFFA500),
@@ -30,14 +30,14 @@ val LightBaseColors = BaseColors(
 val LightDerivedColors = DerivedColors(
     sectionDivision = LightBaseColors.silver,
     iChingBackgroundLine = LightBaseColors.silver,
-    iChingLine = LightBaseColors.black,
+    iChingLine = LightBaseColors.textColor,
     primaryCoin = LightBaseColors.blueFF,
     secondaryCoin = LightBaseColors.orange
 )
 
 val DarkBaseColors = BaseColors(
-    black = Color(0xFFFFFFFF),
-    white = Color(0xFF121212),
+    textColor = Color(0xFFFFFFFF),
+    backgroundColor = Color(0xFF121212),
     blueFF = Color(0xFF4A6AFF),
     blue88 = Color(0xFF1E40E0),
     orange = Color(0xFFC77200),
@@ -46,7 +46,7 @@ val DarkBaseColors = BaseColors(
 val DarkDerivedColors = DerivedColors(
     sectionDivision = DarkBaseColors.silver,
     iChingBackgroundLine = DarkBaseColors.silver,
-    iChingLine = DarkBaseColors.black,
+    iChingLine = DarkBaseColors.textColor,
     primaryCoin = DarkBaseColors.blueFF,
     secondaryCoin = DarkBaseColors.orange
 )
