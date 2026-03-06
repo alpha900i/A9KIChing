@@ -9,8 +9,10 @@ class MainProcessor {
         const val COIN_COUNT: Int = 3
         const val LINE_COUNT: Int = 6
 
-        fun tossCoins(): List<CoinState> = List(COIN_COUNT) {
-            if (Random.nextBoolean()) CoinState.TWO_LINES else CoinState.THREE_LINES
+        fun tossCoins(
+            tosser: () -> Boolean = Random::nextBoolean
+        ): List<CoinState> = List(COIN_COUNT) {
+            if (tosser()) CoinState.TWO_LINES else CoinState.THREE_LINES
         }
 
         //transformation "coins set -> line"
