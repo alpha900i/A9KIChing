@@ -39,15 +39,19 @@ class AppViewModel(
     )
     init {
         viewModelScope.launch {
+            println("REF_T Coroutine running on thread: ${Thread.currentThread().name}")
             //there would be no race condition here - inside coroutine
             //suspends are executed sequentially
             if (!repository.isLoaded()) {
+                println("REF_T !repository.isLoaded()")
                 _uiState.update { currentState ->
                     currentState.copy(isLoading = true)
                 }
+                println("REF_T repository.ensureLoaded()")
                 repository.ensureLoaded()
             }
             _uiState.update { currentState ->
+                println("REF_T currentState.copy")
                 currentState.copy(isLoading = false)
             }
         }

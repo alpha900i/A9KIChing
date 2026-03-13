@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
-class DataSource(
+open class DataSource(
     val context: Context
 ) {
     @Volatile
@@ -16,7 +16,7 @@ class DataSource(
     @Volatile
     var hexagrams: List<Hexagram> = listOf()
 
-    suspend fun loadData() = withContext(Dispatchers.IO) {
+    open suspend fun loadData() = withContext(Dispatchers.IO) {
         loadHexagrams(context)
         loadTrigrams(context)
     }
