@@ -98,7 +98,7 @@ class AppViewModel(
                     currentState.nextLineIndex,
                     altStates
                 ),
-                nextLineIndex = currentState.nextLineIndex + 1
+                nextLineIndex = currentState.nextLineIndex + mainStates.size
             )
         }
     }
