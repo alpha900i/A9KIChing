@@ -22,11 +22,17 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class UIState(
+    //is active loading happening right now?
     val isLoading: Boolean = false,
+    //are we tossing coins (true) or we tossed all 6 sets already (false)
     val tossMode: Boolean = true,
+    //what would be index of next line, when we toss coins for it?
     val nextLineIndex: Int = 0,
+    //what are results of last coin tosses?
     val coinStates: List<CoinState> = List(MainProcessor.COIN_COUNT) { CoinState.NO_COIN },
+    //what main lines we formed so far?
     val mainLineStates: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE },
+    //what alt lines we formed so far?
     val altLineStates: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.NO_LINE }
 )
 
@@ -39,19 +45,18 @@ class AppViewModel(
     )
     init {
         viewModelScope.launch {
-            println("REF_T Coroutine running on thread: ${Thread.currentThread().name}")
             //there would be no race condition here - inside coroutine
             //suspends are executed sequentially
+            //so, if repository is not loaded, we set isLoading to false and activate load; next step wouldn't happen
+            //until loading is complete
+            //when loading is complete - or skipped, if it already happened - isLoading state is set to false
             if (!repository.isLoaded()) {
-                println("REF_T !repository.isLoaded()")
                 _uiState.update { currentState ->
                     currentState.copy(isLoading = true)
                 }
-                println("REF_T repository.ensureLoaded()")
                 repository.ensureLoaded()
             }
             _uiState.update { currentState ->
-                println("REF_T currentState.copy")
                 currentState.copy(isLoading = false)
             }
         }
@@ -59,6 +64,8 @@ class AppViewModel(
 
     val uiState: StateFlow<UIState> = _uiState.asStateFlow()
 
+    //adding pair of main and alt lines to end of respective lists
+    //recount indices, update ui state and (if lines are ALL done) tossMode
     fun addLine(mainState: LineState, altState: LineState) {
         _uiState.update { currentState ->
             currentState.copy(
@@ -75,6 +82,10 @@ class AppViewModel(
             )
         }
     }
+
+    //adding set of pairs of main and alt lines to end of respective lists
+    //recount indices, update ui state and (if lines are ALL done) tossMode
+    //mass operations, so updates wouldn't happen on each line added
     fun addLines(mainStates: List<LineState>, altStates: List<LineState>) {
         _uiState.update { currentState ->
             currentState.copy(
@@ -91,6 +102,8 @@ class AppViewModel(
             )
         }
     }
+
+    //set view model to clean, "no coins have been tossed yet" state
     fun clear() {
         _uiState.update { currentState ->
             currentState.copy(

@@ -19,6 +19,7 @@ fun <T> List<T>.replaceRange(range: IntRange, replacement: List<T>): List<T> {
 
 /**
  * Returns a new list with elements starting at [start] replaced by the elements of [replacement].
+ * range and replacement HAS to be non-empty
  */
 fun <T> List<T>.replaceRange(start: Int, replacement: List<T>): List<T> =
     replaceRange(start until start + replacement.size, replacement)

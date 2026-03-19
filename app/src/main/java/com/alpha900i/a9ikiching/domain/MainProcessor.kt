@@ -18,6 +18,7 @@ class MainProcessor {
         //transformation "coins set -> line"
         //each coin is 2 (if true) or 3 (if false)
         //there are 4 possible sums, but for now they are grouped into 2 results
+        //for main line we return unbroken line for 7 and 9, broken for 6 and 8
         fun getMainLine(coins: List<CoinState>): LineState {
             var result = 0
             for (coin in coins) {
@@ -30,7 +31,7 @@ class MainProcessor {
             return if (result == 7 || result == 9) LineState.UNBROKEN else LineState.BROKEN
         }
 
-        //for alternative line we transform "old" lines - so, 6 and 9 - into their opposites
+        //for main line we return unbroken line for 6 and 7, broken for 8 and 9
         fun getAlternativeLine(coins: List<CoinState>): LineState {
             var result = 0
             for (coin in coins) {
@@ -45,6 +46,7 @@ class MainProcessor {
 
         //getting trigram title from array
         //index is binary coded by 3 lines. We take sublist from main list
+        //unbroken is bit 1, broken is bit 0, item with least index is least significant
         fun getTrigramIndex(states: List<LineState>): Int {
             if (states.contains(LineState.NO_LINE)) {
                 return -1;
@@ -62,6 +64,7 @@ class MainProcessor {
 
         //getting hexagram title from array
         //index is binary coded by all 6 lines
+        //unbroken is bit 1, broken is bit 0, item with least index is least significant
         fun getHexagramIndex(states: List<LineState>): Int {
             if (states.contains(LineState.NO_LINE)) {
                 return -1;

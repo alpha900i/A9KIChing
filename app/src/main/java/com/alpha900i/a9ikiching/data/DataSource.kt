@@ -11,6 +11,8 @@ import kotlinx.serialization.json.Json
 open class DataSource(
     val context: Context
 ) {
+    //without Volatile, some of "updates" on both lists can be skipped by observers. This annotation
+    //makes it so they would be immediately visible across the threads
     @Volatile
     var trigrams: List<Trigram> = listOf()
     @Volatile

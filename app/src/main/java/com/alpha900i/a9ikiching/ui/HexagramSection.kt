@@ -71,6 +71,7 @@ fun HexagramView(
     hexagramProvider: (Int) -> Hexagram?,
     trigramProvider: (Int) -> Trigram?
 ) {
+    //"remember" makes it so hexagram would be recounted only when lines actually changed
     val hexagram: Hexagram? = remember(lines) {
         hexagramProvider(
             MainProcessor.getHexagramIndex(
@@ -89,6 +90,8 @@ fun HexagramView(
                 .weight(1f)
                 .padding(bottom = dimensionResource(R.dimen.universal_padding))
         )
+        //IntrinsicSize.Max her helps to make whole block just the size of the tallest of its children
+        //(HexagramLineSection) and forces TrigramSection to repeat same height
         Row(modifier = Modifier.height(IntrinsicSize.Max)) {
             HexagramLineSection(
                 modifier = Modifier
@@ -164,6 +167,9 @@ fun TrigramSection(
     lines: List<LineState> = List(MainProcessor.LINE_COUNT) { LineState.UNBROKEN },
     trigramProvider: (Int) -> Trigram?
 ) {
+    //"remember" for both trigrams makes it so they would be recounted only when lines actually changed
+    //yeah, both trigram recounted, when one of the lines changed - but using sublist for remember key
+    //is suboptimal, because it recounts too often
     val lowTrigram: Trigram? = remember(lines) {
         trigramProvider(
             MainProcessor.getTrigramIndex(

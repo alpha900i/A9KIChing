@@ -72,7 +72,8 @@ fun StatefulMainScreen(
         },
         //yes, some of tossAll logic directly repeats tossOne
         //but we can't just repeat tossOne multiple times - it would recompose on each of them, which
-        //is suboptimal. Instead we update data in a bunch
+        //is suboptimal. Instead we update data in a bunch; that way recompose would happens once
+        //per tossAll, which is good for performance purposes
         tossAllAction = {
             val count = MainProcessor.LINE_COUNT - uiState.nextLineIndex
             var coinStates: List<CoinState> = listOf()

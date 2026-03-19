@@ -6,9 +6,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 interface Repository {
+    //returns trigram by index; returns null when index is incorrect or trigram can't be found
     fun getTrigram(index: Int): Trigram?
+    //returns hexagram by index; returns null when index is incorrect or trigram can't be found
     fun getHexagram(index: Int): Hexagram?
+    //loads data from file, if it wasn't done before
     suspend fun ensureLoaded()
+    //is data already fully loaded?
     fun isLoaded(): Boolean
 }
 
@@ -18,6 +22,8 @@ class ResourceRepository(
     private val mutex = Mutex()
     private var isLoaded = false
 
+    //we doing loading in mutex, so it wouldn't be called multiple times simultaneously; isLoaded takes
+    //care on it being called once at all
     override suspend fun ensureLoaded() {
         mutex.withLock {
             if (!isLoaded) {
