@@ -173,3 +173,8 @@ fun MainScreenPreview() {
         )
     }
 }
+
+
+//TODO
+//TERTIARY
+//1. Transform two line sets into one; track 5 states instead of 3
