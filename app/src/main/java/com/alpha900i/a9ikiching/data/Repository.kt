@@ -20,6 +20,7 @@ class ResourceRepository(
     val dataSource: DataSource
 ) : Repository {
     private val mutex = Mutex()
+    @Volatile
     private var isLoaded = false
 
     //we doing loading in mutex, so it wouldn't be called multiple times simultaneously; isLoaded takes
